@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drop Studio — Digital Presence & Brand Design NJ</title>
+<meta name="description" content="Drop Studio builds premium websites, runs paid ads, and designs brands for local NJ businesses. $500 flat launch. $49/mo maintenance. SEO guaranteed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C4956A;
+  --gold-l: #D4A97C;
+  --blue: #4B7BE8;
+  --blue-l: #7AA3F5;
+  --bg: #111111;
+  --bg2: #181818;
+  --bg3: #1F1F1F;
+  --text: #F0EDE8;
+  --muted: #888880;
+  --border: rgba(196,149,106,0.14);
+  --border2: rgba(196,149,106,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1.375rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent;}
+nav.scrolled{background:rgba(17,17,17,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.125rem;letter-spacing:.1em;color:var(--text);text-decoration:none;}
+.nav-logo em{color:var(--gold);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:2.75rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{color:var(--gold);border:1px solid var(--gold);padding:.4rem 1.125rem;font-family:'DM Sans',sans-serif;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.nav-cta:hover{background:var(--gold);color:var(--bg);}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:720px;display:flex;align-items:center;overflow:hidden;}
+#wave-canvas{position:absolute;inset:0;width:100%;height:100%;}
+.hero-inner{position:relative;z-index:2;padding:0 3rem;max-width:1000px;}
+.hero-tag{font-size:.7rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:1.75rem;display:flex;align-items:center;gap:.875rem;opacity:0;animation:fadeUp .8s .3s ease forwards;}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--gold);display:block;}
+h1.hero-head{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.25rem,7vw,6.5rem);line-height:.98;letter-spacing:-.03em;margin-bottom:1.75rem;opacity:0;animation:fadeUp .9s .5s ease forwards;}
+h1.hero-head .g{color:var(--gold);}
+h1.hero-head .b{color:var(--blue-l);}
+.hero-sub{font-size:1.0625rem;color:var(--muted);max-width:490px;font-weight:300;line-height:1.75;margin-bottom:2.75rem;opacity:0;animation:fadeUp .9s .7s ease forwards;}
+.hero-ctas{display:flex;align-items:center;gap:1.5rem;opacity:0;animation:fadeUp .9s .9s ease forwards;}
+.btn-fill{background:var(--gold);color:var(--bg);padding:.65rem 1.625rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-fill:hover{background:var(--gold-l);transform:translateY(-2px);}
+.btn-line{color:var(--text);font-size:.875rem;letter-spacing:.05em;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(240,237,232,.2);padding-bottom:2px;transition:border-color .2s,color .2s;}
+.btn-line:hover{color:var(--gold-l);border-color:var(--gold-l);}
+
+/* ── STATS BAR ── */
+.stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);}
+.stat{padding:1.75rem 2rem;border-right:1px solid var(--border);text-align:center;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:var(--gold);display:block;line-height:1;}
+.stat-l{font-size:.7rem;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:.4rem;display:block;}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:6.5rem 3rem;}
+.sec-bg2{background:var(--bg2);}
+.sec-label{font-size:.68rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:.75rem;margin-bottom:.875rem;}
+.sec-label::before{content:'';width:1.5rem;height:1px;background:var(--gold);display:block;flex-shrink:0;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.025em;margin-bottom:1rem;}
+.sec-sub{color:var(--muted);font-size:1rem;font-weight:300;max-width:500px;line-height:1.75;margin-bottom:3.75rem;}
+
+/* Wave accent — draws in on scroll */
+.wave-accent{width:130px;height:22px;margin-bottom:1.5rem;overflow:visible;}
+.wave-accent path{stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset 1.4s ease;}
+.wave-accent.drawn path{stroke-dashoffset:0;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}.d4{transition-delay:.4s;}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);max-width:1200px;}
+.svc{background:var(--bg2);padding:2.25rem 1.875rem;position:relative;overflow:hidden;transition:background .3s;text-decoration:none;color:inherit;display:flex;flex-direction:column;}
+.svc:hover{background:#1d1d1d;}
+.svc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,var(--gold) 50%,transparent 100%);opacity:0;transition:opacity .35s;}
+.svc:hover::after{opacity:1;}
+.svc-num{font-size:.65rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;}
+.svc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.0625rem;letter-spacing:-.01em;margin-bottom:.875rem;line-height:1.3;}
+.svc-desc{color:var(--muted);font-weight:300;font-size:.875rem;line-height:1.75;flex:1;}
+.svc-link{font-size:.7rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-top:1.75rem;display:flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.svc:hover .svc-link{gap:.7rem;}
+
+/* ── WORK ── */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);max-width:1100px;}
+.work-card{background:var(--bg);padding:2.5rem;display:block;text-decoration:none;color:inherit;transition:background .3s;position:relative;overflow:hidden;}
+.work-card:hover{background:var(--bg2);}
+.work-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .35s;}
+.work-card:hover::before{opacity:1;}
+.work-tag{font-size:.68rem;letter-spacing:.18em;color:var(--blue-l);text-transform:uppercase;margin-bottom:.875rem;}
+.work-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.375rem;letter-spacing:-.01em;margin-bottom:.75rem;}
+.work-desc{font-size:.875rem;color:var(--muted);font-weight:300;line-height:1.65;margin-bottom:1.5rem;}
+.work-cta{font-size:.75rem;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:.5rem;transition:gap .2s;}
+.work-card:hover .work-cta{gap:.875rem;}
+
+/* ── PROCESS ── */
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5rem;max-width:980px;}
+.step-n{font-family:'Syne',sans-serif;font-size:3.75rem;font-weight:800;color:rgba(196,149,106,.12);line-height:1;margin-bottom:1.125rem;}
+.step-line{width:2rem;height:1px;background:var(--gold);margin-bottom:1.125rem;}
+.step-t{font-family:'Syne',sans-serif;font-weight:600;font-size:1.125rem;margin-bottom:.75rem;}
+.step-d{font-size:.9rem;color:var(--muted);font-weight:300;line-height:1.75;}
+.process-cta{margin-top:3.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;}
+.process-cta p{font-size:.9rem;color:var(--muted);font-weight:300;}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:720px;}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9375rem;font-weight:500;text-align:left;padding:1.5rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;transition:color .2s;}
+.faq-q:hover{color:var(--gold);}
+.faq-ico{font-size:1.375rem;color:var(--gold);transition:transform .3s;flex-shrink:0;line-height:1;}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.9rem;color:var(--muted);font-weight:300;line-height:1.75;}
+.faq-item.open .faq-a{max-height:180px;padding-bottom:1.5rem;}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5.5rem;max-width:1060px;}
+.contact-info .sec-sub{margin-bottom:2.5rem;}
+.c-detail{margin-bottom:1.75rem;}
+.c-detail-label{font-size:.68rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:.3rem;}
+.c-detail a,.c-detail span{color:var(--text);font-size:.9375rem;text-decoration:none;transition:color .2s;}
+.c-detail a:hover{color:var(--gold);}
+.form-group{margin-bottom:1.375rem;}
+.form-group label{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9375rem;padding:.875rem 1.125rem;outline:none;transition:border-color .25s;-webkit-appearance:none;appearance:none;border-radius:0;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--border2);}
+.form-group textarea{height:110px;resize:none;}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888880'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-submit{background:var(--gold);color:var(--bg);border:none;width:100%;padding:.875rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .15s;}
+.form-submit:hover{background:var(--gold-l);}
+.form-submit:active{transform:scale(.99);}
+
+/* ── FOOTER ── */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.foot-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.9375rem;letter-spacing:.1em;}
+.foot-logo em{color:var(--gold);font-style:normal;}
+.foot-copy{font-size:.78125rem;color:var(--muted);}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .sec{padding:4.5rem 1.5rem;}
+  #hero .hero-inner{padding:0 1.5rem;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .work-grid{grid-template-columns:1fr;}
+  .process-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .contact-grid{grid-template-columns:1fr;gap:3rem;}
+  .form-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:.75rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">DROP<em>.</em>STUDIO</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start a Project →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="wave-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-tag">New Jersey's Digital Studio</div>
+    <h1 class="hero-head">
+      See Your New<br>
+      Website Before<br>
+      You <span class="g">Drop</span> a <span class="b">Dollar.</span>
+    </h1>
+    <p class="hero-sub">We build your custom website first — fully designed, SEO-ready, and live for you to review. You only pay when you love it. No contracts. No risk.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-fill">See Our Work →</a>
+      <a href="#contact" class="btn-line">Start a Project ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-n">48hr</span>
+    <span class="stat-l">Demo Turnaround</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">$500</span>
+    <span class="stat-l">Flat Launch Price</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">$49</span>
+    <span class="stat-l">Per Month Maintenance</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n">100%</span>
+    <span class="stat-l">SEO Optimized</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="sec sec-bg2">
+  <div class="sec-label">What We Do</div>
+  <svg class="wave-accent" viewBox="0 0 280 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,11 Q35,1 70,11 T140,11 T210,11 T280,11" stroke="#C4956A" stroke-width="1.25" fill="none"/>
+    <path d="M0,15 Q35,5 70,15 T140,15 T210,15 T280,15" stroke="#4B7BE8" stroke-width=".75" fill="none" opacity=".6"/>
+  </svg>
+  <h2 class="sec-title reveal">What We Drop</h2>
+  <p class="sec-sub reveal d1">Four services. One studio. Everything your business needs to grow online and stand out in person.</p>
+
+  <div class="services-grid">
+    <a href="services/web-design.html" class="svc reveal d1">
+      <div class="svc-num">01</div>
+      <h3 class="svc-title">Website Design &amp; Development</h3>
+      <p class="svc-desc">Custom-built, SEO-optimized websites that rank on Google and turn visitors into paying customers — live within days.</p>
+      <span class="svc-link">Learn More →</span>
+    </a>
+    <a href="services/paid-advertising.html" class="svc reveal d2">
+      <div class="svc-num">02</div>
+      <h3 class="svc-title">Paid Advertising</h3>
+      <p class="svc-desc">Targeted Google, Facebook, and Instagram ad campaigns engineered around your local audience and growth goals.</p>
+      <span class="svc-link">Learn More →</span>
+    </a>
+    <a href="services/social-media.html" class="svc reveal d3">
+      <div class="svc-num">03</div>
+      <h3 class="svc-title">Social Media Automation</h3>
+      <p class="svc-desc">Consistent, on-brand content scheduled and published across your platforms — your social presence runs itself.</p>
+      <span class="svc-link">Learn More →</span>
+    </a>
+    <a href="services/brand-design.html" class="svc reveal d4">
+      <div class="svc-num">04</div>
+      <h3 class="svc-title">Custom Brand Design &amp; Print</h3>
+      <p class="svc-desc">Logos, business cards, t-shirts, yard signs, and more — premium branded materials that make your business impossible to forget.</p>
+      <span class="svc-link">Learn More →</span>
+    </a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec sec-bg2">
+  <div class="sec-label">How It Works</div>
+  <svg class="wave-accent" viewBox="0 0 280 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,11 Q35,1 70,11 T140,11 T210,11 T280,11" stroke="#C4956A" stroke-width="1.25" fill="none"/>
+    <path d="M0,16 Q35,6 70,16 T140,16 T210,16 T280,16" stroke="#4B7BE8" stroke-width=".75" fill="none" opacity=".5"/>
+  </svg>
+  <h2 class="sec-title reveal">Zero Risk.<br>Full Results.</h2>
+  <p class="sec-sub reveal d1">We build first. You review. Then we launch. You never pay for something you haven't already seen.</p>
+
+  <div class="process-grid">
+    <div class="reveal d1">
+      <div class="step-n">01</div>
+      <div class="step-line"></div>
+      <div class="step-t">We Build It First</div>
+      <p class="step-d">We research your business and build a fully realized demo — no charge, no contract. You see the finished product before anything else happens.</p>
+    </div>
+    <div class="reveal d2">
+      <div class="step-n">02</div>
+      <div class="step-line"></div>
+      <div class="step-t">You Approve It</div>
+      <p class="step-d">Review the site. Request changes. Tweak colors, copy, layout — whatever needs adjusting. We revise until it's exactly right.</p>
+    </div>
+    <div class="reveal d3">
+      <div class="step-n">03</div>
+      <div class="step-line"></div>
+      <div class="step-t">We Drop It Live</div>
+      <p class="step-d">Your site goes live on your domain, connected to your Google Business listing and indexed for local search. You're in market the same week.</p>
+    </div>
+  </div>
+  <div class="process-cta reveal d4">
+    <p>Ready to see your site? It costs nothing to find out.</p>
+    <a href="#contact" class="btn-fill">Get Your Free Demo →</a>
+    <a href="tel:6013451420" class="btn-line">Or call us: (601) 345-1420</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="sec-label">FAQ</div>
+  <svg class="wave-accent" viewBox="0 0 280 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,11 Q35,1 70,11 T140,11 T210,11 T280,11" stroke="#C4956A" stroke-width="1.25" fill="none"/>
+    <path d="M0,15 Q35,5 70,15 T140,15 T210,15 T280,15" stroke="#4B7BE8" stroke-width=".75" fill="none" opacity=".6"/>
+  </svg>
+  <h2 class="sec-title reveal">Common Questions</h2>
+
+  <div class="faq-wrap">
+    <div class="faq-item reveal">
+      <button class="faq-q">Do I need to already have a domain?<span class="faq-ico">+</span></button>
+      <div class="faq-a">No. Domain registration and setup is included in your $49/month plan. We handle everything from purchase to DNS configuration.</div>
+    </div>
+    <div class="faq-item reveal d1">
+      <button class="faq-q">What if I don't like the design?<span class="faq-ico">+</span></button>
+      <div class="faq-a">We revise until you love it — unlimited change requests before launch. Colors, layout, copy, images. You don't pay until you're fully satisfied.</div>
+    </div>
+    <div class="faq-item reveal d2">
+      <button class="faq-q">How fast can my site go live?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Most sites are built and ready for your review within 2–5 hours of our first conversation. Once you approve, we can push live the same day.</div>
+    </div>
+    <div class="faq-item reveal d3">
+      <button class="faq-q">What's included in the $49/month?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Domain hosting, ongoing site maintenance, security updates, performance monitoring, and continuous SEO tracking. Your site stays fast, secure, and ranking.</div>
+    </div>
+    <div class="faq-item reveal d4">
+      <button class="faq-q">Can I get ads management without a website?<span class="faq-ico">+</span></button>
+      <div class="faq-a">Yes. Paid advertising is available as a standalone service. Use the contact form below or call directly for a custom quote based on your goals and monthly budget.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec sec-bg2">
+  <div class="sec-label">Get Started</div>
+  <svg class="wave-accent" viewBox="0 0 280 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,11 Q35,1 70,11 T140,11 T210,11 T280,11" stroke="#C4956A" stroke-width="1.25" fill="none"/>
+    <path d="M0,15 Q35,5 70,15 T140,15 T210,15 T280,15" stroke="#4B7BE8" stroke-width=".75" fill="none" opacity=".6"/>
+  </svg>
+  <h2 class="sec-title reveal">Start Your Drop</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="sec-sub">Tell us about your business. We'll build the demo and show you what's possible — before you spend a cent.</p>
+      <div class="c-detail">
+        <span class="c-detail-label">Phone / Text</span>
+        <a href="tel:6013451420">(601) 345-1420</a>
+      </div>
+      <div class="c-detail">
+        <span class="c-detail-label">Location</span>
+        <span>New Jersey, USA</span>
+      </div>
+    </div>
+
+    <form class="reveal d1" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="First Last" required>
+        </div>
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" placeholder="Company Inc." required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(555) 000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Interested In</label>
+        <select required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Website Design &amp; Development</option>
+          <option>Paid Advertising</option>
+          <option>Website + Ads Bundle</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Business</label>
+        <textarea placeholder="What do you do? Where are you located? Any specific goals?"></textarea>
+      </div>
+      <button type="submit" class="form-submit" id="submit-btn">Send It →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">DROP<em>.</em>STUDIO</div>
+  <div class="foot-copy">© 2026 Drop Studio · New Jersey · All Rights Reserved</div>
+</footer>
+
+<script>
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── CANVAS WAVE ANIMATION ── */
+const canvas = document.getElementById('wave-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resize();
+window.addEventListener('resize', resize, { passive: true });
+
+const WAVES = [
+  { c: '#C4956A', a: 65,  f: .0078, s: .0072, yo: -90,  op: .45, lw: 1.5 },
+  { c: '#C4956A', a: 38,  f: .0115, s: .0045, yo: -18,  op: .22, lw: 1.0 },
+  { c: '#C4956A', a: 28,  f: .0160, s: .0030, yo:  50,  op: .12, lw: .75 },
+  { c: '#4B7BE8', a: 72,  f: .0068, s: .0055, yo:  70,  op: .40, lw: 1.5 },
+  { c: '#4B7BE8', a: 42,  f: .0130, s: .0080, yo: 140,  op: .20, lw: 1.0 },
+  { c: '#4B7BE8', a: 22,  f: .0190, s: .0025, yo: 200,  op: .10, lw: .75 },
+];
+
+const phases = WAVES.map(() => Math.random() * Math.PI * 2);
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cy = canvas.height / 2;
+
+  WAVES.forEach((w, i) => {
+    ctx.beginPath();
+    for (let x = 0; x <= canvas.width; x += 3) {
+      const y = cy + w.yo + Math.sin(x * w.f + phases[i]) * w.a;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = w.c;
+    ctx.lineWidth = w.lw;
+    ctx.globalAlpha = w.op;
+    ctx.stroke();
+    phases[i] += w.s;
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const waveAccents = document.querySelectorAll('.wave-accent');
+
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }});
+}, { threshold: .12 });
+
+const wo = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('drawn'); wo.unobserve(e.target); }});
+}, { threshold: .5 });
+
+reveals.forEach(el => ro.observe(el));
+waveAccents.forEach(el => wo.observe(el));
+
+/* ── FAQ ACCORDION ── */
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  });
+});
+
+/* ── FORM SUBMIT (placeholder) ── */
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Sent ✓';
+  btn.style.background = '#2a2a2a';
+  btn.style.color = '#C4956A';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
